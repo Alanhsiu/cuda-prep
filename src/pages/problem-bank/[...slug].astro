@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DraftBanner from '../../components/DraftBanner.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const problems = await getCollection('problems');
+  return problems.map((p) => ({
+    params: { slug: p.id },
+    props: { problem: p },
+  }));
+}
+
+const { problem } = Astro.props;
+const { Content } = await render(problem);
+
+const base = import.meta.env.BASE_URL;
+const link = (path: string) => `${base}${path}`.replace(/\/{2,}/g, '/');
+---
+<BaseLayout
+  title={`${problem.data.title} — CUDA Problem Bank`}
+  description={problem.data.description}
+>
+  <article class="prose">
+    <a class="back-link" href={link('/problem-bank')}>← All problems</a>
+    <DraftBanner />
+    <div class="tag-row">
+      <span class={`badge badge-${problem.data.difficulty.toLowerCase()}`}>{problem.data.difficulty}</span>
+      <span class="badge">{problem.data.topic}</span>
+    </div>
+    <h1>Problem {problem.data.number}: {problem.data.title}</h1>
+    <p class="muted">{problem.data.description}</p>
+
+    <Content />
+  </article>
+</BaseLayout>

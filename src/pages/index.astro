@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailCapture from '../components/EmailCapture.astro';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL;
+const link = (path: string) => `${base}${path}`.replace(/\/{2,}/g, '/');
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+<BaseLayout title="CUDA Interview Prep — Land your GPU engineering role">
+  <section class="hero container">
+    <span class="eyebrow">GPU / CUDA Programming Interview Prep</span>
+    <h1>Walk into your CUDA interview ready for every question.</h1>
+    <p class="lede">
+      Focused tutorials and a curated problem bank that turn fuzzy GPU
+      intuition into the precise, performance-aware answers interviewers at
+      NVIDIA, autonomous-vehicle, HFT, and ML-infra teams expect.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#subscribe">Get the free cheat-sheet</a>
+      <a class="btn btn-ghost" href={link('/problem-bank')}>Browse the problem bank</a>
+    </div>
+  </section>
+
+  <!-- Who it's for -->
+  <section class="section container">
+    <h2 class="section-title">Who this is for</h2>
+    <p class="section-sub">
+      If you can write a kernel but freeze when asked <em>why it’s slow</em>,
+      you’re exactly who this is built for.
+    </p>
+    <div class="grid grid-3">
+      <div class="card feature">
+        <div class="ico">🎯</div>
+        <h3>Job seekers</h3>
+        <p>Targeting GPU/HPC, ML-infra, or performance-engineering roles and want to stop guessing what gets asked.</p>
+      </div>
+      <div class="card feature">
+        <div class="ico">🧠</div>
+        <h3>Self-taught CUDA devs</h3>
+        <p>You ship working kernels but want the mental models behind coalescing, occupancy, and memory hierarchy.</p>
+      </div>
+      <div class="card feature">
+        <div class="ico">🔁</div>
+        <h3>Returning engineers</h3>
+        <p>Strong CS fundamentals, rusty on the GPU specifics, and short on time before interviews.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What you get -->
+  <section class="section container">
+    <h2 class="section-title">What you get</h2>
+    <p class="section-sub">A clear path from fundamentals to interview-ready answers.</p>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>📚 Deep-dive articles</h3>
+        <p>Memory coalescing, shared memory &amp; bank conflicts, occupancy, warp divergence, and profiling — each with before/after kernels and the reasoning interviewers probe.</p>
+      </div>
+      <div class="card">
+        <h3>🧩 A curated problem bank</h3>
+        <p>Interview-style CUDA problems with statements, staged hints, solution approaches, annotated kernels, and performance notes.</p>
+      </div>
+      <div class="card">
+        <h3>🗣️ Model interview answers</h3>
+        <p>Concise, structured answers to the most-asked CUDA questions — phrased the way a strong candidate would say them out loud.</p>
+      </div>
+      <div class="card">
+        <h3>📈 Profiling literacy</h3>
+        <p>Read Nsight Compute / Systems reports and turn metrics into the bottleneck story interviewers want to hear.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest articles -->
+  <section class="section container">
+    <h2 class="section-title">Start reading (free)</h2>
+    <p class="section-sub">Five foundational articles. More on the way.</p>
+    <div class="grid grid-2">
+      {posts.map((post) => (
+        <a class="card" href={link(`/blog/${post.id}`)}>
+          <h3>{post.data.title}</h3>
+          <p>{post.data.description}</p>
+        </a>
+      ))}
+    </div>
+    <p class="center" style="margin-top:1.5rem;">
+      <a class="btn btn-ghost" href={link('/blog')}>See all articles</a>
+    </p>
+  </section>
+
+  <!-- Email capture -->
+  <section class="section container">
+    <EmailCapture />
+  </section>
+</BaseLayout>

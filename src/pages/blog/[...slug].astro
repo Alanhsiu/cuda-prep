@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DraftBanner from '../../components/DraftBanner.astro';
+import EmailCapture from '../../components/EmailCapture.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const base = import.meta.env.BASE_URL;
+const link = (path: string) => `${base}${path}`.replace(/\/{2,}/g, '/');
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<BaseLayout title={`${post.data.title} — CUDA Interview Prep`} description={post.data.description}>
+  <article class="prose">
+    <a class="back-link" href={link('/blog')}>← All articles</a>
+    <DraftBanner />
+    <h1>{post.data.title}</h1>
+    <p class="article-meta">
+      {fmt(post.data.pubDate)} · {post.data.author}
+    </p>
+    <div class="tag-row">
+      {post.data.tags.map((t) => <span class="badge">{t}</span>)}
+    </div>
+
+    <Content />
+
+    <hr />
+    <EmailCapture
+      heading="Found this useful?"
+      sub="Get the next article and the CUDA interview cheat-sheet in your inbox."
+    />
+  </article>
+</BaseLayout>

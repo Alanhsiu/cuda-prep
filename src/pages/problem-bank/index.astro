@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL;
+const link = (path: string) => `${base}${path}`.replace(/\/{2,}/g, '/');
+
+const problems = (await getCollection('problems')).sort(
+  (a, b) => a.data.number - b.data.number,
+);
+---
+<BaseLayout
+  title="Problem Bank — CUDA Interview Prep"
+  description="Preview of the CUDA Interview Problem Bank: interview-style GPU problems with hints, solutions, and performance notes."
+>
+  <section class="prose">
+    <span class="eyebrow">Problem bank preview</span>
+    <h1>CUDA Interview Problem Bank</h1>
+    <p class="muted">
+      A preview of 10 problems from the paid bank. Each includes a statement,
+      staged hints, a solution approach, annotated CUDA code, and performance
+      notes. All solutions are drafts pending expert review.
+    </p>
+    <p>
+      <a class="btn btn-primary" href={link('/product')}>See pricing &amp; full bank →</a>
+    </p>
+  </section>
+
+  <section class="container" style="margin-top:2rem;">
+    <div class="grid grid-2">
+      {problems.map((p) => (
+        <a class="card" href={link(`/problem-bank/${p.id}`)}>
+          <div class="tag-row">
+            <span class={`badge badge-${p.data.difficulty.toLowerCase()}`}>{p.data.difficulty}</span>
+            <span class="badge">{p.data.topic}</span>
+          </div>
+          <h3>{p.data.number}. {p.data.title}</h3>
+          <p>{p.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

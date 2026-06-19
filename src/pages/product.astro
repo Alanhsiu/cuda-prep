@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL;
+const link = (path: string) => `${base}${path}`.replace(/\/{2,}/g, '/');
+
+const problems = (await getCollection('problems')).sort(
+  (a, b) => a.data.number - b.data.number,
+);
+const sample = problems.slice(0, 3);
+---
+<BaseLayout
+  title="CUDA Interview Problem Bank — Pricing"
+  description="A curated bank of CUDA interview problems with hints, solution approaches, annotated kernels, and performance notes."
+>
+  <section class="hero container">
+    <span class="eyebrow">Paid product</span>
+    <h1>The CUDA Interview Problem Bank</h1>
+    <p class="lede">
+      Stop grinding random GitHub gists. Get a structured set of
+      interview-grade CUDA problems — each with staged hints, a solution
+      approach, annotated kernel code, and the performance notes that separate
+      a “works” answer from a “hire” answer.
+    </p>
+  </section>
+
+  <!-- What's inside -->
+  <section class="section container">
+    <h2 class="section-title">What’s inside</h2>
+    <p class="section-sub">
+      Every problem is built like a real interview: you reason out loud, get
+      unstuck with hints, then compare against an annotated, performance-aware
+      solution.
+    </p>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>📝 Realistic problem statements</h3>
+        <p>Drawn from the kinds of tasks asked at GPU, ML-infra, and HPC interviews — reductions, transposes, fused ops, memory-bound kernels.</p>
+      </div>
+      <div class="card">
+        <h3>💡 Staged hints</h3>
+        <p>Nudges that mirror an interviewer’s prompts, so you learn to find the bottleneck yourself instead of memorizing answers.</p>
+      </div>
+      <div class="card">
+        <h3>🧬 Annotated CUDA code</h3>
+        <p>Full kernels with line-level commentary explaining <em>why</em> each choice matters for correctness and throughput.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ Performance notes</h3>
+        <p>Roofline reasoning, occupancy trade-offs, and the metrics you’d cite when an interviewer asks “how would you make it faster?”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section container">
+    <div class="card price-card">
+      <span class="badge badge-easy">Launch pricing</span>
+      <div class="price" style="margin-top:0.8rem;">
+        <span class="cur">$</span>49<span class="per"> one-time</span>
+      </div>
+      <p class="muted">Lifetime access, including future problems added during v1.</p>
+      <ul class="checklist">
+        <li>50+ CUDA interview problems (10 in this preview)</li>
+        <li>Staged hints &amp; full solution approaches</li>
+        <li>Annotated, copy-pasteable kernel code</li>
+        <li>Performance / profiling notes per problem</li>
+        <li>Free updates as the bank grows</li>
+      </ul>
+      <!-- TODO(wire-up): Connect to a no-backend checkout (Gumroad / Lemon Squeezy /
+           Stripe Payment Link). Replace href with the hosted checkout URL. -->
+      <a class="btn btn-primary" href="#subscribe" style="width:100%;">Get the problem bank</a>
+      <p class="fine" style="margin-top:0.8rem;">
+        Checkout isn’t wired up in this preview — join the list and you’ll be first to know at launch.
+      </p>
+    </div>
+  </section>
+
+  <!-- Free preview problems -->
+  <section class="section container">
+    <h2 class="section-title">Preview a few problems (free)</h2>
+    <p class="section-sub">These sample problems are open while the bank is in draft.</p>
+    <div class="grid grid-3">
+      {sample.map((p) => (
+        <a class="card" href={link(`/problem-bank/${p.id}`)}>
+          <div class="tag-row">
+            <span class={`badge badge-${p.data.difficulty.toLowerCase()}`}>{p.data.difficulty}</span>
+            <span class="badge">{p.data.topic}</span>
+          </div>
+          <h3>{p.data.number}. {p.data.title}</h3>
+          <p>{p.data.description}</p>
+        </a>
+      ))}
+    </div>
+    <p class="center" style="margin-top:1.5rem;">
+      <a class="btn btn-ghost" href={link('/problem-bank')}>See all preview problems</a>
+    </p>
+  </section>
+</BaseLayout>

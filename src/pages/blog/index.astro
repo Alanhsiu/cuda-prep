@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL;
+const link = (path: string) => `${base}${path}`.replace(/\/{2,}/g, '/');
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+<BaseLayout
+  title="Articles — CUDA Interview Prep"
+  description="Free deep-dive articles on CUDA performance: memory coalescing, shared memory, occupancy, warp divergence, and profiling."
+>
+  <section class="prose">
+    <span class="eyebrow">Free articles</span>
+    <h1>CUDA performance &amp; interview articles</h1>
+    <p class="muted">
+      Foundational GPU-programming topics, each written to double as interview
+      preparation. Every article is currently a draft pending expert review.
+    </p>
+  </section>
+
+  <section class="container" style="margin-top:2rem;">
+    <div class="grid grid-2">
+      {posts.map((post) => (
+        <a class="card" href={link(`/blog/${post.id}`)}>
+          <div class="tag-row">
+            {post.data.tags.slice(0, 3).map((t) => (
+              <span class="badge">{t}</span>
+            ))}
+          </div>
+          <h3>{post.data.title}</h3>
+          <p>{post.data.description}</p>
+          <p class="meta" style="margin-top:0.8rem;">{fmt(post.data.pubDate)}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

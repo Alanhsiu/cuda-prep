@@ -1,0 +1,46 @@
+---
+interface Props {
+  heading?: string;
+  sub?: string;
+}
+const {
+  heading = 'Get the free CUDA interview cheat-sheet',
+  sub = 'One email: the 15 most-asked CUDA interview questions plus a memory-coalescing checklist. No spam.',
+} = Astro.props;
+---
+<div class="capture" id="subscribe">
+  <h3 class="mt-0">{heading}</h3>
+  <p class="muted">{sub}</p>
+
+  {/*
+    TODO(wire-up): This form is a STATIC PLACEHOLDER. No backend exists yet.
+    To make it functional without a server, point it at a hosted form provider:
+
+    Buttondown:
+      action="https://buttondown.email/api/emails/embed-subscribe/YOUR_USERNAME"
+      method="post" target="popupwindow"
+      and add <input type="hidden" name="embed" value="1" />
+
+    ConvertKit:
+      action="https://app.kit.com/forms/YOUR_FORM_ID/subscriptions"
+      method="post"  (name the field "email_address")
+
+    Until then, submission is disabled (preventDefault) and shows a notice.
+  */}
+  <form
+    id="capture-form"
+    action="#"
+    method="post"
+    onsubmit="event.preventDefault(); this.querySelector('.fine').textContent='✅ Thanks! (Form not wired to a provider yet — see TODO in EmailCapture.astro.)';"
+  >
+    <input
+      type="email"
+      name="email"
+      placeholder="you@example.com"
+      aria-label="Email address"
+      required
+    />
+    <button type="submit" class="btn btn-primary">Send it to me</button>
+    <p class="fine">We’ll only email you about CUDA prep. Unsubscribe anytime.</p>
+  </form>
+</div>

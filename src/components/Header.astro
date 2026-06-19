@@ -1,0 +1,18 @@
+---
+const base = import.meta.env.BASE_URL;
+const link = (path: string) => `${base}${path}`.replace(/\/{2,}/g, '/');
+---
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href={link('/')}>
+      <span class="glyph">&lt;&gt;</span>
+      <span>CUDA Interview Prep</span>
+    </a>
+    <nav class="nav-links">
+      <a href={link('/blog')}>Articles</a>
+      <a href={link('/problem-bank')}>Problem Bank</a>
+      <a href={link('/product')}>Pricing</a>
+      <a class="btn btn-ghost" href={link('/#subscribe')}>Get the guide</a>
+    </nav>
+  </div>
+</header>

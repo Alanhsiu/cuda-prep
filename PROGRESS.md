@@ -133,3 +133,29 @@ piece carries the DRAFT banner. Nothing was deployed or pushed.
   (or Settings → Pages → Source → "GitHub Actions").
 - Watch the deploy (`gh run watch`); confirm live at
   **https://alanhsiu.github.io/cuda-prep/**.
+
+---
+
+## Deploy run — 2026-06-20 (COMPLETED, fully automated)
+
+The earlier "BLOCKED on GitHub auth" note (step 31) is now resolved: `gh` was
+authenticated as **Alanhsiu** this run, so the deploy finished end-to-end. No
+manual steps remain.
+
+- **Verified** the prior pricing edits were correct in source AND built output
+  (no `$`, `49`, `50+`, `lifetime`, or count claims; DRAFT banners intact).
+- `npm run build` → clean, 19 pages.
+- **Created the public repo:** `gh repo create Alanhsiu/cuda-prep --public`
+  (remote `origin` already existed locally), then `git push -u origin main`.
+- **Enabled Pages — method that worked:** `gh api --method POST
+  repos/Alanhsiu/cuda-prep/pages -f build_type=workflow` (POST succeeded first
+  try; PUT fallback not needed).
+- **Deploy workflow** `#27865868643` ran on push → **green** (build 21s, deploy
+  10s). Only annotation: harmless "Node.js 20 deprecated" warning.
+- **Confirmed live:** `https://alanhsiu.github.io/cuda-prep/` → HTTP 200;
+  `/cuda-prep/product/` → HTTP 200 with "Free & growing" / "Full bank coming
+  soon" and no price/count.
+
+**Repo:** https://github.com/Alanhsiu/cuda-prep (public)
+**Live:** https://alanhsiu.github.io/cuda-prep/
+**Manual steps remaining:** none.

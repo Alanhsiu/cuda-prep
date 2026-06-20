@@ -1,100 +1,49 @@
 # Deploy
 
-Status of the GitHub Pages deployment for this site.
+Status: **✅ LIVE.** Site published to GitHub Pages via the official Astro Actions workflow.
 
 ## Summary
 
-| Item                | Value                                                        |
-| ------------------- | ----------------------------------------------------------- |
-| Repo URL (intended) | https://github.com/Alanhsiu/cuda-prep                       |
-| Live URL (intended) | https://alanhsiu.github.io/cuda-prep/                       |
-| Hosting             | GitHub Pages, source = **GitHub Actions** (no branch build) |
-| Workflow            | `.github/workflows/deploy.yml` (official `withastro/action`)|
-| `astro.config.mjs`  | `site: 'https://alanhsiu.github.io'`, `base: '/cuda-prep'`  |
+| Item              | Value                                                        |
+| ----------------- | ----------------------------------------------------------- |
+| Repo URL          | https://github.com/Alanhsiu/cuda-prep (public)              |
+| Live URL          | https://alanhsiu.github.io/cuda-prep/                       |
+| Hosting           | GitHub Pages, source = **GitHub Actions** (no branch build) |
+| Workflow          | `.github/workflows/deploy.yml` (official `withastro/action@v3` + `actions/deploy-pages@v4`) |
+| `astro.config.mjs`| `site: 'https://alanhsiu.github.io'`, `base: '/cuda-prep'`  |
+| Last deploy run   | `Deploy to GitHub Pages` #27865868643 — **success** (build 21s, deploy 10s) |
 
-## What is already done (by the agent, locally)
+## What was done (all automated, completed)
 
-- ✅ All pricing and quantity claims removed (`$49`, `lifetime`, `50+`, "paid",
-  preview-count language). The product page now describes a **free, growing**
-  problem bank ("Full bank coming soon"). DRAFT / "NEEDS EXPERT REVIEW" banners
-  left untouched (still on all 15 technical pages).
-- ✅ `astro.config.mjs` configured for the Pages **project site**.
-- ✅ Official Astro Pages workflow added at `.github/workflows/deploy.yml` with
-  `permissions: contents: read, pages: write, id-token: write` and the
-  `actions/deploy-pages@v4` step.
-- ✅ `npm run build` passes clean (19 pages, no errors); verified the built
-  `dist/` contains **no** pricing and that links use the `/cuda-prep/` base.
-- ✅ All changes committed to local git on branch **`main`**.
-- ✅ Remote `origin` pre-added → `https://github.com/Alanhsiu/cuda-prep.git`.
+- ✅ **Pricing & quantity claims removed.** The product page (`src/pages/product.astro`)
+  has no `$` amounts, no `$49`, no `lifetime`, no `50+`/preview-count claims. It now
+  describes the **CUDA Interview Problem Bank** as a free, growing collection
+  ("Free & growing", "Full bank coming soon"). Verified clean in both `src/` and the
+  built `dist/`, and on the live pages (`/` and `/product/`).
+- ✅ **DRAFT / "NEEDS EXPERT REVIEW" banners left untouched** (still on all technical pages).
+- ✅ `astro.config.mjs` configured for the Pages **project site** (`site` + `base`).
+- ✅ Official Astro Pages workflow at `.github/workflows/deploy.yml` with
+  `permissions: contents: read, pages: write, id-token: write`.
+- ✅ `npm run build` passes clean (19 pages, no errors).
+- ✅ Committed to `main` and pushed.
+- ✅ **Public repo created** with `gh repo create Alanhsiu/cuda-prep --public` (the
+  remote `origin` was already set locally), then `git push -u origin main`.
+- ✅ **Pages enabled** — method that worked: `gh api --method POST repos/Alanhsiu/cuda-prep/pages -f build_type=workflow`
+  (POST succeeded on the first try; PUT fallback was not needed).
+- ✅ Deploy workflow ran on push and went **green**; live site returns **HTTP 200**.
 
-## ⛔ What I could NOT do — needs YOU (auth required)
+## Verification
 
-I have **no GitHub credentials** in this environment: `gh` is not logged in, there
-is no `GH_TOKEN`/`GITHUB_TOKEN`, no git credential helper, and the local SSH key is
-not authorized on GitHub (`Permission denied (publickey)`). So I cannot create the
-repo, push, or enable Pages. Do **one** of the paths below — each is ~2 minutes.
+- `curl -I https://alanhsiu.github.io/cuda-prep/` → `200`, title
+  "CUDA Interview Prep — Land your GPU engineering role".
+- `https://alanhsiu.github.io/cuda-prep/product/` → `200`, shows "Free & growing" /
+  "Full bank coming soon", no price/count.
 
-### Path A — using the `gh` CLI (recommended, fully scriptable)
+## Anything you still need to do manually
 
-Run these from `/Users/chsieh/Desktop/cuda-prep`:
+**Nothing.** Repo is public, Pages is enabled (source = GitHub Actions), and the site is
+live. Future pushes to `main` redeploy automatically.
 
-```bash
-# 1. Authenticate (interactive: pick GitHub.com → HTTPS → login via browser).
-gh auth login
-
-# 2. Create the PUBLIC repo on GitHub (origin remote is already set locally).
-gh repo create Alanhsiu/cuda-prep --public
-
-# 3. Push main (gh configured git's credential helper during auth).
-git push -u origin main
-
-# 4. Enable Pages with source = GitHub Actions.
-gh api --method POST repos/Alanhsiu/cuda-prep/pages -f build_type=workflow
-#    If that errors, try:   gh api --method PUT repos/Alanhsiu/cuda-prep/pages -f build_type=workflow
-#    If it still errors, enable manually: repo Settings → Pages → Source → "GitHub Actions".
-
-# 5. Watch the deploy workflow.
-gh run watch
-#    or:  gh run list   then   gh run view --log-failed   if it fails.
-```
-
-> Note: if `gh repo create` complains that `origin` already exists, that's fine —
-> the remote is intentionally pre-set; just continue to step 3 (`git push`).
-
-### Path B — web UI + git (no `gh`)
-
-1. Go to <https://github.com/new>. Name: **`cuda-prep`**, owner **Alanhsiu**,
-   visibility **Public**. **Do NOT** add a README, .gitignore, or license
-   (the repo already has content). Click **Create repository**.
-2. Push (origin is already set). When prompted, username = `Alanhsiu`, password =
-   a **Personal Access Token** (create at github.com → Settings → Developer
-   settings → Tokens; scope `repo`):
-   ```bash
-   git push -u origin main
-   ```
-3. In the repo: **Settings → Pages → Build and deployment → Source → "GitHub
-   Actions"**.
-4. Open the **Actions** tab and watch the **"Deploy to GitHub Pages"** run. The
-   push in step 2 should have triggered it; if not, use **Run workflow** on that
-   workflow (it has `workflow_dispatch` enabled).
-
-## After it goes green
-
-The site will be live at:
-
-### 👉 https://alanhsiu.github.io/cuda-prep/
-
-Verify the nav, an article, and a problem page all load with styling (CSS/links
-resolve under the `/cuda-prep/` base). First deploy can take 1–3 minutes after the
-workflow finishes.
-
-## If the workflow fails
-
-- `gh run view --log-failed` (or the Actions UI) to read the error.
-- Most likely causes & fixes:
-  - **Pages not enabled / "Get Pages site failed"** → do step 4 (enable Pages,
-    source = GitHub Actions), then re-run the workflow.
-  - **Build error** → reproduce locally with `npm run build`; it currently passes,
-    so this would indicate an environment/Node difference.
-- Fix, `git commit`, `git push` → the workflow re-runs automatically on push to
-  `main`.
+Note: the workflow logs a harmless annotation that "Node.js 20 is deprecated" — it does
+not affect the build/deploy and can be ignored (or bumped later via `node-version: 24`
+in the `withastro/action` step).

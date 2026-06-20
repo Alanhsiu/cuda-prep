@@ -17,7 +17,7 @@ const blog = defineCollection({
   }),
 });
 
-// Paid-product sample problems — the "CUDA Interview Problem Bank".
+// Problems — the free, growing "CUDA Interview Problem Bank".
 const problems = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/problems' }),
   schema: z.object({

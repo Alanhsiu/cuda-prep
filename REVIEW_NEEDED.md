@@ -70,10 +70,12 @@ that the explanation matches how you'd actually say it in an interview.
       (no manual toggle). Add a toggle if you want one.
 - [ ] **Brand/identity:** name "CUDA Interview Prep", `<>` glyph logo, green accent.
       Placeholder — rename/restyle freely.
-- [ ] **Pricing:** `$49 one-time, lifetime` with "50+ problems (10 in preview)".
-      Numbers are invented — set real pricing/positioning.
-- [ ] **Product framing:** the 10 problems are presented as a free *preview* of a
-      larger paid bank. Decide if that's your funnel or if the bank should be gated.
+- [x] **Pricing — REMOVED.** All pricing ($49/lifetime) and quantity claims
+      ("50+ problems", preview counts) were stripped in the deploy run. The
+      product page now presents the bank as a free, growing collection
+      ("Full bank coming soon"). Re-introduce pricing later only if you choose to.
+- [ ] **Product framing:** the bank is now presented as free and growing. Decide
+      later whether to monetize/gate it; if so, restore a pricing section.
 - [ ] **Draft banner placement:** rendered by the page templates (not in Markdown)
       so it can't be forgotten. Removing it later = edit two `[...slug].astro` files.
 - [ ] **Code fences use `cpp`** (not `cuda`) because Shiki has no reliable `cuda`
@@ -96,8 +98,8 @@ that the explanation matches how you'd actually say it in an interview.
 - [ ] No OG/social preview images (only text meta tags).
 - [ ] No tests/CI. Consider a GitHub Action running `npm run build` on PRs.
 - [ ] No `LICENSE` file — add one before making the repo public.
-- [ ] Only 10 of the promised "50+" problems exist. The bank needs to grow to match
-      the pricing claim (or adjust the claim).
+- [ ] The bank ships with 10 problems and no advertised count. Keep adding more;
+      no marketing claim now depends on a specific number.
 - [ ] Accessibility/SEO pass not done (heading order, alt text, color contrast in
       light mode all look reasonable but unaudited).
 
@@ -109,8 +111,8 @@ that the explanation matches how you'd actually say it in an interview.
    softmax (highest error risk). Compile a couple kernels on a real GPU if you can.
 2. Remove the DRAFT banner from pieces you've verified (or add a `draft: false` +
    conditional banner if you want per-file control).
-3. Set real **pricing/positioning** and decide the free-preview vs gated model.
+3. Decide whether to monetize later (pricing was removed; the bank is free now).
 4. Wire the **email provider** (Buttondown is the fastest no-backend option).
-5. Set `site`/`base` in `astro.config.mjs`, then deploy to **Vercel** (simplest).
+5. Site is deployed to **GitHub Pages** (see `DEPLOY.md`). `site`/`base` are set.
 6. Wire **checkout** once you have a product to sell.
 7. Grow the problem bank toward the advertised count; add sitemap + RSS.

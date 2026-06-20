@@ -32,8 +32,8 @@ npm run preview  # preview the production build locally
 | `/`                         | Landing page: value prop, who it's for, what you get, email capture |
 | `/blog`                     | Index of the 5 free draft articles                                |
 | `/blog/[slug]`              | A single article (renders the draft banner + email capture)       |
-| `/product`                  | Paid-product page for the "CUDA Interview Problem Bank" + pricing  |
-| `/problem-bank`             | Index of the 10 sample/preview problems                           |
+| `/product`                  | "CUDA Interview Problem Bank" overview page (free, growing collection) |
+| `/problem-bank`             | Index of the problem-bank entries                                 |
 | `/problem-bank/[slug]`      | A single problem (statement, hints, solution, code, perf notes)   |
 
 ### Articles (free funnel content)
@@ -44,7 +44,7 @@ npm run preview  # preview the production build locally
 4. Top 15 CUDA Interview Questions
 5. Profiling with Nsight Compute & Systems
 
-### Problem bank (paid-product sample, 10 drafts)
+### Problem bank (free, growing collection of drafts)
 
 Vector Add · SAXPY · Parallel Reduction · Matrix Transpose · Tiled Matrix Multiply ·
 Histogram · Prefix Sum / Scan · 1D Stencil · Dot Product · Softmax
@@ -142,14 +142,14 @@ This is a fully static site (`output: "static"`), so any static host works.
 
 ---
 
-## Wiring up the email form & checkout (later)
+## Wiring up the email form (later)
 
-Both are intentionally static placeholders with `TODO` comments:
+The email form is an intentional static placeholder with a `TODO` comment:
 
 - **Email capture** (`src/components/EmailCapture.astro`): point the `<form action>`
   at a hosted provider (Buttondown or ConvertKit) — no backend required.
-- **Checkout** (`src/pages/product.astro`): replace the CTA `href` with a hosted
-  checkout link (Gumroad / Lemon Squeezy / Stripe Payment Link).
+
+The problem bank is currently a free, growing collection (no pricing or checkout).
 
 ---
 

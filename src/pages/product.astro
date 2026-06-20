@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailCapture from '../components/EmailCapture.astro';
 import { getCollection } from 'astro:content';
 
 const base = import.meta.env.BASE_URL;
@@ -11,18 +12,22 @@ const problems = (await getCollection('problems')).sort(
 const sample = problems.slice(0, 3);
 ---
 <BaseLayout
-  title="CUDA Interview Problem Bank — Pricing"
-  description="A curated bank of CUDA interview problems with hints, solution approaches, annotated kernels, and performance notes."
+  title="CUDA Interview Problem Bank"
+  description="A growing, free collection of CUDA interview problems with hints, solution approaches, annotated kernels, and performance notes."
 >
   <section class="hero container">
-    <span class="eyebrow">Paid product</span>
+    <span class="eyebrow">CUDA Interview Problem Bank</span>
     <h1>The CUDA Interview Problem Bank</h1>
     <p class="lede">
-      Stop grinding random GitHub gists. Get a structured set of
+      Stop grinding random GitHub gists. Work through a structured set of
       interview-grade CUDA problems — each with staged hints, a solution
       approach, annotated kernel code, and the performance notes that separate
       a “works” answer from a “hire” answer.
     </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href={link('/problem-bank')}>Browse the problems</a>
+      <a class="btn btn-ghost" href="#subscribe">Get notified of new problems</a>
+    </div>
   </section>
 
   <!-- What's inside -->
@@ -53,34 +58,33 @@ const sample = problems.slice(0, 3);
     </div>
   </section>
 
-  <!-- Pricing -->
+  <!-- A growing, free collection -->
   <section class="section container">
     <div class="card price-card">
-      <span class="badge badge-easy">Launch pricing</span>
-      <div class="price" style="margin-top:0.8rem;">
-        <span class="cur">$</span>49<span class="per"> one-time</span>
-      </div>
-      <p class="muted">Lifetime access, including future problems added during v1.</p>
+      <span class="badge badge-easy">Free &amp; growing</span>
+      <h2 style="margin-top:0.8rem;">Free while it grows</h2>
+      <p class="muted">
+        The problem bank is open and free to work through right now. New
+        problems are added regularly — the full bank is coming soon.
+      </p>
       <ul class="checklist">
-        <li>50+ CUDA interview problems (10 in this preview)</li>
+        <li>Interview-style CUDA problems, free to read</li>
         <li>Staged hints &amp; full solution approaches</li>
         <li>Annotated, copy-pasteable kernel code</li>
         <li>Performance / profiling notes per problem</li>
-        <li>Free updates as the bank grows</li>
+        <li>New problems added as the bank grows</li>
       </ul>
-      <!-- TODO(wire-up): Connect to a no-backend checkout (Gumroad / Lemon Squeezy /
-           Stripe Payment Link). Replace href with the hosted checkout URL. -->
-      <a class="btn btn-primary" href="#subscribe" style="width:100%;">Get the problem bank</a>
+      <a class="btn btn-primary" href={link('/problem-bank')} style="width:100%;">Start solving now</a>
       <p class="fine" style="margin-top:0.8rem;">
-        Checkout isn’t wired up in this preview — join the list and you’ll be first to know at launch.
+        Full bank coming soon — join the list below to hear when new problems land.
       </p>
     </div>
   </section>
 
-  <!-- Free preview problems -->
+  <!-- Sample problems -->
   <section class="section container">
-    <h2 class="section-title">Preview a few problems (free)</h2>
-    <p class="section-sub">These sample problems are open while the bank is in draft.</p>
+    <h2 class="section-title">Jump in</h2>
+    <p class="section-sub">A few problems to get started — all open and free.</p>
     <div class="grid grid-3">
       {sample.map((p) => (
         <a class="card" href={link(`/problem-bank/${p.id}`)}>
@@ -94,7 +98,15 @@ const sample = problems.slice(0, 3);
       ))}
     </div>
     <p class="center" style="margin-top:1.5rem;">
-      <a class="btn btn-ghost" href={link('/problem-bank')}>See all preview problems</a>
+      <a class="btn btn-ghost" href={link('/problem-bank')}>See all problems</a>
     </p>
+  </section>
+
+  <!-- Email capture -->
+  <section class="section container">
+    <EmailCapture
+      heading="Get notified when new problems drop"
+      sub="New CUDA interview problems are added regularly. Join the list and I’ll let you know when the next batch lands."
+    />
   </section>
 </BaseLayout>

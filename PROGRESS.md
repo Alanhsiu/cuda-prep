@@ -99,3 +99,37 @@ A chronological log of what this autonomous build run did, in order.
 
 **Status:** `npm run build` is clean. All 8 deliverables exist. Every technical
 piece carries the DRAFT banner. Nothing was deployed or pushed.
+
+---
+
+## Deploy run (2026-06-20) — pricing removal + GitHub Pages
+
+26. **Removed all pricing & quantity claims.** Rewrote `src/pages/product.astro`
+    to drop the $49/lifetime price card, the "50+ problems (10 in preview)"
+    claim, and the "paid product"/"preview" framing — now a free, growing
+    "CUDA Interview Problem Bank" with "Full bank coming soon" and an email
+    capture. Neutralized related copy in `Header.astro` ("Pricing"→"About"),
+    `Footer.astro`, `problem-bank/index.astro` ("paid bank"/"10 problems" →
+    free, growing), the `content.config.ts` comment, and `README.md`.
+    DRAFT / "NEEDS EXPERT REVIEW" banners left fully intact (verified 15 in dist).
+27. **Configured `astro.config.mjs`** for the Pages project site:
+    `site: 'https://alanhsiu.github.io'`, `base: '/cuda-prep'`.
+28. **Added `.github/workflows/deploy.yml`** — official `withastro/action@v3`
+    + `actions/deploy-pages@v4`, with `contents: read / pages: write /
+    id-token: write`, on push to `main` (+ `workflow_dispatch`).
+29. **Rebuilt clean** (19 pages, no errors); verified `dist/` has no pricing and
+    that asset/links use the `/cuda-prep/` base.
+30. Committed everything; set branch to `main`; pre-added `origin` =
+    `https://github.com/Alanhsiu/cuda-prep.git`.
+31. **BLOCKED on GitHub auth** — no `gh` login, no token, SSH key not authorized
+    on GitHub. Could not create the repo, push, enable Pages, or watch the run.
+    Wrote `DEPLOY.md` with the exact 2-minute steps to finish (Path A: `gh`,
+    Path B: web UI + token).
+
+### What YOU still need to do (see DEPLOY.md for exact commands)
+- Authenticate to GitHub, create the public repo `Alanhsiu/cuda-prep`, and
+  `git push -u origin main` (origin is already set).
+- Enable Pages: `gh api --method POST repos/Alanhsiu/cuda-prep/pages -f build_type=workflow`
+  (or Settings → Pages → Source → "GitHub Actions").
+- Watch the deploy (`gh run watch`); confirm live at
+  **https://alanhsiu.github.io/cuda-prep/**.
